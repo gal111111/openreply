@@ -2,10 +2,12 @@
 
 # OpenReply
 
+Traditional Chinese interface fork. [Upstream project and releases](https://github.com/diwenne/openreply) · [界面語言說明](docs/localization.md)
+
 Open-sourced ManyChat for Instagram comment-to-DM automation.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/diwenne/openreply?style=flat&color=black)](https://github.com/diwenne/openreply/stargazers)
+[![Fork stars](https://img.shields.io/github/stars/gal111111/openreply?style=flat&color=black)](https://github.com/gal111111/openreply/stargazers)
 [![Built with Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
 
 </div>
@@ -70,14 +72,14 @@ Read [docs/setup.md](docs/setup.md) for the complete walkthrough, including a pr
 
 The button creates your web deployment. You still need to configure the database, Redis, email delivery, and a separate always-on worker.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/diwenne/openreply)
+[![Deploy this fork with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/gal111111/openreply)
 
 ### Run it locally
 
 ```bash
-git clone https://github.com/diwenne/openreply.git
+git clone https://github.com/gal111111/openreply.git
 cd openreply
-npm install
+npm ci
 cp .env.example .env      # then fill in the values, see docs/setup.md
 docker-compose up -d      # starts Postgres and Redis
 npm run db:generate
@@ -89,6 +91,10 @@ npm run worker            # in a second terminal, this sends the DMs
 Two processes, always. `npm run dev` serves the app and receives webhooks. `npm run worker` is what actually sends the messages. If comments come in and no DM ever arrives, the worker is the first thing to check.
 
 Full environment variables and the production layout are in [docs/setup.md](docs/setup.md).
+
+For a local code check, run `npm run db:generate` before `npm test` or `npm run typecheck`.
+Database integration tests require a separate PostgreSQL database configured through
+`TEST_DATABASE_URL`. Use a disposable database for that check.
 
 ## Set it up with your AI assistant
 
